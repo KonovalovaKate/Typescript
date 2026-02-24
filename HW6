@@ -1,0 +1,84 @@
+interface UnionValueMap {
+    [key: string]: number | string;
+}
+
+const unionMap: UnionValueMap = {
+    age: 25,
+    name: "John",
+    score: 100,
+    city: "New York"
+};
+
+interface FunctionMap {
+    [key: string]: (...args: unknown[]) => unknown;
+}
+
+const functionMap: FunctionMap = {
+    add: (a: unknown, b: unknown) => (a as number) + (b as number),
+    greet: (name: unknown) => `Hello, ${name}!`,
+    log: (...args: unknown[]) => console.log(...args)
+};
+
+interface StringArrayLike {
+    [index: number]: string;
+    length: number;
+}
+
+const arrayLike: StringArrayLike = {
+    0: "first",
+    1: "second",
+    2: "third",
+    length: 3
+};
+
+interface UserWithMetadata {
+    name: string;
+    age: number;
+    [key: string]: string | number | boolean | undefined;
+}
+
+const user: UserWithMetadata = {
+    name: "Alice",
+    age: 30,
+    email: "alice@example.com",
+    isActive: true
+};
+
+interface BaseConfig {
+    [key: string]: string | number | boolean;
+}
+
+interface ExtendedConfig extends BaseConfig {
+    apiUrl: string;
+    timeout: number;
+    enableCache: boolean;
+}
+
+const config: ExtendedConfig = {
+    apiUrl: "https://api.example.com",
+    timeout: 5000,
+    enableCache: true,
+    retryCount: 3
+};
+
+interface NumericData {
+    [key: string]: unknown;
+}
+
+function areAllValuesNumbers(obj: NumericData): boolean {
+    const values = Object.values(obj);
+    for (const value of values) {
+        if (typeof value !== 'number') {
+            return false;
+        }
+    }
+    return true;
+}
+
+const numericData: NumericData = {
+    x: 10,
+    y: 20,
+    z: 30
+};
+
+console.log(areAllValuesNumbers(numericData));
